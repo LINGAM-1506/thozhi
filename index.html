@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Birthday Flipbook ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffe6f2;
+  height:100vh;
+  font-family: Arial, sans-serif;
+}
+
+.flipbook-container{
+  position:relative;
+  width:90vw;
+  max-width:450px;
+  text-align:center;
+}
+
+.book{
+  width:100%;
+  height:60vh;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.book img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition: transform 0.5s ease;
+}
+
+.caption{
+  margin-top:10px;
+  font-weight:bold;
+  font-size:1.2rem;
+  color:#c2185b;
+}
+
+.page-number{
+  margin-top:3px;
+  font-size:1rem;
+  font-weight:600;
+  color:#555;
+}
+
+.btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:#ff4da6;
+  border:none;
+  color:white;
+  font-size:1.5rem;
+  padding:10px 18px;
+  border-radius:50%;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0px 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn:hover{
+  background:#ff1a75;
+}
+
+.prev{ left:-10px; }
+.next{ right:-10px; }
+
+@media(max-width:500px){
+  .btn{
+    font-size:1.2rem;
+    padding:8px 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="flipbook-container">
+  <div class="book">
+    <img id="photo" src="" alt="photo">
+  </div>
+
+  <!-- TEXT BELOW IMAGE -->
+  <div class="caption" id="caption"></div>
+  <div class="page-number" id="pageNumber"></div>
+
+  <!-- Buttons -->
+  <button class="btn prev" onclick="prevPage()">⬅</button>
+  <button class="btn next" onclick="nextPage()">➡</button>
+</div>
+
+
+<script>
+const photos = [
+  {file:"s10.jpg", text:"✨ First Memory ✨"},
+  {file:"s2.jpg", text:"❤️ My Favorite Smile ❤️"},
+  {file:"s3.jpg", text:"💫 A Beautiful Day 💫"},
+  {file:"s4.jpg", text:"💕 It's an Amazing Photo 💕"},
+  {file:"s5.jpg", text:"🌸 Always Glowing 🌸"},
+  {file:"s6.jpg", text:"😊 Special Moments 😊"},
+  {file:"s7.jpg", text:"💖 A Memory with Love 💖"},
+  {file:"s8.jpg", text:"⭐ Brighter Smile ⭐"},
+  {file:"s9.jpg", text:"🌈 Happiness in One Picture 🌈"},
+  {file:"s1.jpg", text:"☀ Night Mighty Pic ☀"},
+  {file:"s11.jpg", text:"🎉 Happy Birthday 🎉"},
+  {file:"biriyani.jpg", text:"🍗 nee kaeta biriyani itho unakaka 😆"}
+];
+
+let index = 0;
+const img = document.getElementById("photo");
+const caption = document.getElementById("caption");
+const pageNumber = document.getElementById("pageNumber");
+
+function updatePage(){
+  img.style.transform = "rotateY(90deg)";
+
+  setTimeout(()=>{
+    img.src = photos[index].file;
+    caption.innerText = photos[index].text;
+    pageNumber.innerText = `Page ${index+1} / ${photos.length}`;
+    img.style.transform = "rotateY(0deg)";
+  },200);
+}
+
+function nextPage(){
+  index = (index + 1) % photos.length;
+  updatePage();
+}
+
+function prevPage(){
+  index = (index - 1 + photos.length) % photos.length;
+  updatePage();
+}
+
+// Initial Load
+updatePage();
+</script>
+
+</body>
+</html>
